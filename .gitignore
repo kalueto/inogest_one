@@ -1,0 +1,145 @@
+# =============================================================================
+# Laravel .gitignore - Inogest-One
+# =============================================================================
+# Documentação: https://laravel.com/docs/deployment#configuration-and-environment-files
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Environment & Sensitive Data
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.env.development
+.env.production
+.env.backup
+*.env
+!example.env
+
+# Chaves e credenciais
+auth.json
+storage/*.key
+storage/app/oauth-private.key
+storage/app/oauth-public.key
+storage/app/passport-*.key
+
+# -----------------------------------------------------------------------------
+# Dependencies
+# -----------------------------------------------------------------------------
+/vendor/
+/node_modules/
+
+# -----------------------------------------------------------------------------
+# Build Artifacts
+# -----------------------------------------------------------------------------
+/public/build/
+/public/hot
+/public/storage/
+/storage/framework/cache/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/pail/
+
+# Vite
+storage/ssr.sh
+storage/bun
+
+# -----------------------------------------------------------------------------
+# IDE & Editor
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+.zed/
+.phpactor.json
+.fleet/
+.nova/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------------------------------------------------------
+# Cache & Temporary Files
+# -----------------------------------------------------------------------------
+*.cache
+*.log
+.phpunit.result.cache
+.phpunit.cache/
+.phpunit.result.cache
+.nyc_output/
+coverage/
+*.cover
+*.gcov
+*.gcda
+*.gcno
+
+# -----------------------------------------------------------------------------
+# Database
+# -----------------------------------------------------------------------------
+*.sqlite
+*.sqlite-journal
+database/database.sqlite
+Homestead.json
+Homestead.yaml
+vagrant/
+
+# -----------------------------------------------------------------------------
+# OS Files
+# -----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# -----------------------------------------------------------------------------
+# Testing
+# -----------------------------------------------------------------------------
+.phpunit.cache/
+.phpunit.result.cache
+
+# -----------------------------------------------------------------------------
+# Docker
+# -----------------------------------------------------------------------------
+# Manter docker-compose.yml (necessário para o projeto)
+# Ignorar apenas overrides locais
+docker-compose.override.yml
+docker-compose.local.yml
+
+# -----------------------------------------------------------------------------
+# Backup Files
+# -----------------------------------------------------------------------------
+*.backup
+*.bak
+*.old
+*.orig
+
+# -----------------------------------------------------------------------------
+# Debug & Profiling
+# -----------------------------------------------------------------------------
+xdebug.log
+*.profiler
+blackfire.*
+
+# -----------------------------------------------------------------------------
+# Frontend Build
+# -----------------------------------------------------------------------------
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# -----------------------------------------------------------------------------
+# Notes
+# -----------------------------------------------------------------------------
+# Manter estes arquivos:
+# - docker-compose.yml (infraestrutura do projeto)
+# - composer.json (dependências)
+# - package.json (dependências frontend)
+# - vite.config.js (configuração de build)
+# - artisan (CLI do Laravel)
+# - routes/ (rotas da aplicação)
+# - config/ (configurações versionadas)
+# =============================================================================

@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   NEXAONE DESIGN SYSTEM — CSS TOKENS
+   NexaOne Technologies — Premium Enterprise UI
+   ============================================================ */
+
+:root {
+  /* Backgrounds */
+  --bg-base:        #F0F4F8;
+  --bg-card:        #FFFFFF;
+  --bg-card-hover:  #F1F5F9;
+  --bg-sidebar:     #FFFFFF;
+  --bg-sidebar-item-hover: #F1F5F9;
+  --bg-input:       #F8FAFC;
+  --bg-muted:       #F1F5F9;
+
+  /* Foregrounds / Text */
+  --fg-base:        #0F172A;
+  --fg-muted:       #475569;
+  --fg-subtle:      #94A3B8;
+  --fg-placeholder: #94A3B8;
+  --fg-sidebar:     #334155;
+  --fg-sidebar-muted: #64748B;
+
+  /* Borders */
+  --border:         #E2E8F0;
+  --border-subtle:  #F1F5F9;
+  --border-input:   #CBD5E1;
+
+  /* Brand Tokens */
+  --accent:         #2563EB;
+  --accent-hover:   #1D4ED8;
+  --accent-subtle:  rgba(37, 99, 235, 0.08);
+  --accent-fg:      #FFFFFF;
+  --magenta:        #C026D3;
+  --magenta-subtle: rgba(192, 38, 211, 0.08);
+
+  /* Semantic */
+  --success:        #059669;
+  --success-subtle: #ECFDF5;
+  --success-fg:     #065F46;
+  --warning:        #D97706;
+  --warning-subtle: #FFFBEB;
+  --warning-fg:     #92400E;
+  --danger:         #DC2626;
+  --danger-subtle:  #FEF2F2;
+  --danger-fg:      #991B1B;
+  --info:           #2563EB;
+  --info-subtle:    #EFF6FF;
+  --info-fg:        #1E40AF;
+
+  /* Shadow */
+  --shadow-card:    0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px -1px rgba(0,0,0,0.04);
+  --shadow-raised:  0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+}
+
+.dark {
+  /* Backgrounds */
+  --bg-base:        #0D1117;
+  --bg-card:        #161B22;
+  --bg-card-hover:  #1C2333;
+  --bg-sidebar:     #0D1117;
+  --bg-sidebar-item-hover: #1C2333;
+  --bg-input:       #0D1117;
+  --bg-muted:       #1C2333;
+
+  /* Foregrounds / Text */
+  --fg-base:        #E6EDF3;
+  --fg-muted:       #8B949E;
+  --fg-subtle:      #484F58;
+  --fg-placeholder: #484F58;
+  --fg-sidebar:     #C9D1D9;
+  --fg-sidebar-muted: #8B949E;
+
+  /* Borders */
+  --border:         #21262D;
+  --border-subtle:  #161B22;
+  --border-input:   #30363D;
+
+  /* Brand tokens stay consistent */
+  --accent:         #3B82F6;
+  --accent-hover:   #2563EB;
+  --accent-subtle:  rgba(59, 130, 246, 0.12);
+  --accent-fg:      #FFFFFF;
+  --magenta:        #D946EF;
+  --magenta-subtle: rgba(217, 70, 239, 0.12);
+
+  /* Semantic */
+  --success:        #10B981;
+  --success-subtle: rgba(16, 185, 129, 0.12);
+  --success-fg:     #6EE7B7;
+  --warning:        #F59E0B;
+  --warning-subtle: rgba(245, 158, 11, 0.12);
+  --warning-fg:     #FCD34D;
+  --danger:         #EF4444;
+  --danger-subtle:  rgba(239, 68, 68, 0.12);
+  --danger-fg:      #FCA5A5;
+  --info:           #3B82F6;
+  --info-subtle:    rgba(59, 130, 246, 0.12);
+  --info-fg:        #93C5FD;
+
+  /* Shadow */
+  --shadow-card:    0 1px 3px 0 rgba(0,0,0,0.4), 0 1px 2px -1px rgba(0,0,0,0.3);
+  --shadow-raised:  0 4px 6px -1px rgba(0,0,0,0.5), 0 2px 4px -2px rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   GLOBAL RESETS USING TOKENS
+   ============================================================ */
+
+body {
+  background-color: var(--bg-base);
+  color: var(--fg-base);
+}
+
+/* ============================================================
+   SEMANTIC UTILITY CLASSES
+   ============================================================ */
+
+@layer components {
+
+  /* TYPOGRAPHY */
+  .nx-h1 { @apply text-2xl md:text-3xl font-bold tracking-tight; color: var(--fg-base); }
+  .nx-h2 { @apply text-lg md:text-xl font-semibold tracking-tight; color: var(--fg-base); }
+  .nx-p  { @apply text-sm; color: var(--fg-muted); }
+  .nx-p-subtle { @apply text-xs; color: var(--fg-subtle); }
+
+  /* CARDS */
+  .nx-card {
+    @apply rounded-2xl border transition-all duration-200;
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    box-shadow: var(--shadow-card);
+  }
+  .nx-card-header { @apply px-6 py-4 border-b; border-color: var(--border-subtle); }
+  .nx-card-body { @apply p-6; }
+  .nx-card-footer { @apply px-6 py-4 border-t bg-slate-50/30; border-color: var(--border-subtle); }
+
+  /* INPUTS */
+  .nx-input {
+    @apply w-full rounded-xl px-4 py-2.5 text-sm outline-none transition-all duration-200;
+    background-color: var(--bg-input);
+    color: var(--fg-base);
+    border: 1px solid var(--border-input);
+  }
+  .nx-input::placeholder { color: var(--fg-placeholder); }
+  .nx-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-subtle);
+  }
+
+  /* LABELS */
+  .nx-label {
+    @apply block text-xs font-semibold uppercase tracking-wider mb-1.5;
+    color: var(--fg-muted);
+  }
+
+  /* TABLE */
+  .nx-table-wrapper { @apply rounded-2xl overflow-hidden border; border-color: var(--border); }
+  .nx-table { @apply w-full text-sm; }
+  .nx-table thead tr { border-bottom: 1px solid var(--border); background-color: var(--bg-muted); }
+  .nx-table thead th { @apply px-5 py-3.5 text-left text-[10px] font-bold uppercase tracking-widest; color: var(--fg-muted); }
+  .nx-table tbody tr { @apply transition-colors duration-150; border-bottom: 1px solid var(--border-subtle); }
+  .nx-table tbody tr:hover { background-color: var(--bg-card-hover); }
+  .nx-table tbody td { @apply px-5 py-3.5; color: var(--fg-base); }
+  .nx-table tbody tr:last-child { border-bottom: none; }
+
+  /* BADGES */
+  .nx-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-200;
+  }
+  .nx-badge-dot { @apply w-2 h-2 rounded-full; }
+  .nx-badge-success { background-color: var(--success-subtle); color: var(--success); }
+  .nx-badge-warning { background-color: var(--warning-subtle); color: var(--warning); }
+  .nx-badge-danger  { background-color: var(--danger-subtle);  color: var(--danger);  }
+  .nx-badge-info    { background-color: var(--info-subtle);    color: var(--info);    }
+  .nx-badge-muted   { background-color: var(--bg-muted);       color: var(--fg-muted); }
+
+  /* BUTTONS */
+  .nx-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all duration-200 active:scale-[0.97] whitespace-nowrap;
+  }
+  .nx-btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+  .nx-btn-primary:hover { background-color: var(--accent-hover); box-shadow: 0 4px 12px var(--accent-subtle); }
+  
+  .nx-btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--fg-base);
+    border: 1px solid var(--border);
+  }
+  .nx-btn-secondary:hover { background-color: var(--bg-muted); border-color: var(--fg-subtle); }
+
+  .nx-btn-icon {
+    @apply w-9 h-9 flex items-center justify-center rounded-xl transition-all duration-200;
+    color: var(--fg-muted);
+    background-color: transparent;
+  }
+  .nx-btn-icon:hover { background-color: var(--bg-muted); color: var(--fg-base); }
+
+  /* MODALS */
+  .nx-modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm;
+  }
+  .nx-modal-container {
+    @apply w-full max-w-2xl transform transition-all duration-300;
+  }
+  .nx-modal-content {
+    @apply bg-white dark:bg-slate-900 rounded-[2rem] shadow-2xl overflow-hidden border border-white/20;
+    background-color: var(--bg-card);
+    border-color: var(--border);
+  }
+
+  /* ALERTS */
+  .nx-alert {
+    @apply flex items-center gap-4 p-4 rounded-2xl border text-sm font-medium;
+  }
+  .nx-alert-success { background-color: var(--success-subtle); border-color: var(--success); color: var(--success); }
+  .nx-alert-danger  { background-color: var(--danger-subtle);  border-color: var(--danger);  color: var(--danger);  }
+  .nx-alert-warning { background-color: var(--warning-subtle); border-color: var(--warning); color: var(--warning); }
+
+  /* SECTION HEADERS */
+  .nx-section-title {
+    @apply text-base font-semibold tracking-tight;
+    color: var(--fg-base);
+  }
+  .nx-section-subtitle {
+    @apply text-sm;
+    color: var(--fg-muted);
+  }
+}
+
+/* ============================================================
+   GLOBAL DARK MODE — INPUTS & FORMS (override legacy pages)
+   ============================================================ */
+
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  background-color: var(--bg-input);
+  color: var(--fg-base);
+  border-color: var(--border-input);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-placeholder);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+
+/* Override legacy Tailwind hardcoded classes in dark mode */
+.dark .bg-white { background-color: var(--bg-card) !important; }
+.dark .bg-slate-50 { background-color: var(--bg-base) !important; }
+.dark .bg-slate-100 { background-color: var(--bg-muted) !important; }
+.dark .bg-slate-200 { background-color: #21262D !important; }
+.dark .bg-gray-50  { background-color: var(--bg-base) !important; }
+.dark .bg-gray-100 { background-color: var(--bg-muted) !important; }
+
+.dark .text-slate-900 { color: var(--fg-base) !important; }
+.dark .text-slate-800 { color: #CDD9E5 !important; }
+.dark .text-slate-700 { color: var(--fg-muted) !important; }
+.dark .text-slate-600 { color: #8B949E !important; }
+.dark .text-gray-900  { color: var(--fg-base) !important; }
+.dark .text-gray-700  { color: var(--fg-muted) !important; }
+
+.dark .border-slate-100 { border-color: var(--border-subtle) !important; }
+.dark .border-slate-200 { border-color: var(--border) !important; }
+.dark .divide-slate-100 { --tw-divide-opacity: 1; border-color: var(--border) !important; }
+
+.dark .shadow-sm { box-shadow: var(--shadow-card) !important; }
+
+.dark .hover\:bg-slate-50:hover  { background-color: var(--bg-card-hover) !important; }
+.dark .hover\:bg-slate-100:hover { background-color: var(--bg-muted) !important; }
+
+/* Zebra rows in dark mode */
+.dark table tbody tr:nth-child(even) { background-color: var(--bg-muted); }
+
+/* [x-cloak] */
+[x-cloak] { display: none !important; }
