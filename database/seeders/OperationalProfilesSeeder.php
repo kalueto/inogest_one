@@ -33,6 +33,8 @@ class OperationalProfilesSeeder extends Seeder
                     ['type' => 'widget', 'key' => 'expiring_products', 'label' => 'Produtos a Expirar', 'component' => 'widget.expiring-products', 'sort_order' => 2],
                     ['type' => 'shortcut', 'key' => 'new_requisition', 'label' => 'Nova Requisição', 'route' => '/requisitions/create', 'icon' => 'fas fa-plus', 'sort_order' => 1],
                     ['type' => 'shortcut', 'key' => 'shift_inventory', 'label' => 'Inventário Turno', 'route' => '/inventory/shift', 'icon' => 'fas fa-clipboard', 'sort_order' => 2],
+                    ['type' => 'menu', 'key' => 'kitchen_shift', 'label' => 'Inventário de Turno', 'route' => 'production.kitchen-shift', 'icon' => 'fas fa-exchange-alt', 'sort_order' => 15],
+                    ['type' => 'menu', 'key' => 'display_stock', 'label' => 'Gestão de Vitrine', 'route' => 'production.display-stock', 'icon' => 'fas fa-store', 'sort_order' => 20],
                 ]
             ],
             [
@@ -51,6 +53,18 @@ class OperationalProfilesSeeder extends Seeder
                     ['type' => 'menu', 'key' => 'beverages', 'label' => 'Bebidas', 'route' => '/beverages', 'icon' => 'fas fa-wine-bottle', 'sort_order' => 1],
                     ['type' => 'menu', 'key' => 'consumption', 'label' => 'Consumo', 'route' => '/consumption/bar', 'icon' => 'fas fa-chart-line', 'sort_order' => 2],
                     ['type' => 'widget', 'key' => 'hourly_consumption', 'label' => 'Consumo por Hora', 'component' => 'widget.hourly-consumption', 'sort_order' => 1],
+                ]
+            ],
+            [
+                'slug' => 'operador_caixa',
+                'name' => 'Operador de Caixa',
+                'description' => 'Atendimento ao público e vendas na vitrine',
+                'icon' => 'fas fa-cash-register',
+                'color' => '#EAB308',
+                'sort_order' => 25,
+                'is_system' => true,
+                'experiences' => [
+                    ['type' => 'menu', 'key' => 'display_shift', 'label' => 'Inventário da Vitrine', 'route' => 'sales.display-shift', 'icon' => 'fas fa-clipboard-list', 'sort_order' => 10],
                 ]
             ],
             

@@ -1,0 +1,10 @@
+    // ── CashBox (Caixa Informal) ──────────────────────────────────────
+    Route::prefix('cash-boxes')->name('cash-boxes.')->group(function () {
+        Route::get('/',                                    [CashBoxController::class, 'index'])->name('index');
+        Route::get('/create',                              [CashBoxController::class, 'create'])->name('create');
+        Route::post('/',                                   [CashBoxController::class, 'store'])->name('store');
+        Route::post('/{cashBox}/add-funds',                [CashBoxController::class, 'addFunds'])->name('add-funds');
+        Route::post('/{cashBox}/purchase-product',         [CashBoxController::class, 'purchaseProduct'])->name('purchase-product');
+        Route::delete('/{cashBox}',                        [CashBoxController::class, 'destroy'])->name('destroy');
+        Route::get('/api/balance',                         [CashBoxController::class, 'getBalance'])->name('balance');
+    });

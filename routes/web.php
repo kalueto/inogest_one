@@ -206,6 +206,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('sales-mirror', \App\Http\Controllers\SalesMirrorController::class);
     Route::get('/sales/import', \App\Livewire\Sales\SalesImport::class)->name('sales.import');
     Route::get('/sales/integration', \App\Livewire\Sales\SalesIntegrationStatus::class)->name('sales.integration');
+    
+    // Inventário de Turno da Vitrine
+    Route::get('/sales/display-shift', \App\Livewire\Sales\DisplayShiftInventoryComponent::class)->name('sales.display-shift');
 
     // ── MÓDULO DE RELATÓRIOS AVANÇADOS ────────────────────────────────
     Route::prefix('advanced-reports')->name('advanced-reports.')->group(function () {
@@ -283,6 +286,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::put('/{id}',     [\App\Http\Controllers\Production\ProductYieldController::class, 'update'])->name('update');
             Route::delete('/{id}',  [\App\Http\Controllers\Production\ProductYieldController::class, 'destroy'])->name('destroy');
         });
+
+        // Inventário de Turno da Cozinha
+        Route::get('/kitchen-shift', \App\Livewire\Production\KitchenShiftInventoryComponent::class)->name('kitchen-shift');
+        
+        // Gestão da Vitrine (Camada 3)
+        Route::get('/display-stock', \App\Livewire\Production\DisplayStockManager::class)->name('display-stock');
     });
 
     // --- SIDEBAR DINÂMICA ---
